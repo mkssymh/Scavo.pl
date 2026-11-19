@@ -17,15 +17,24 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
+    overflow-x: clip;
+    background: #1e2a4a;
 }
 
 body {
     margin: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.6;
     color: var(--text);
-    background: var(--cream);
+    background: #fdf5d9;
 }
+
 
 img {
     max-width: 100%;
@@ -33,7 +42,7 @@ img {
 }
 
 .container {
-    width: min(1100px, 100% - 32px);
+    width: min(1440px, calc(100% - 64px));
     margin-inline: auto;
 }
 
@@ -48,12 +57,14 @@ img {
 }
 
 .header__inner {
+    width: 100%;
+    max-width: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 10px 0;
+    padding: 10px 32px;
 }
 
 .logo {
@@ -81,6 +92,27 @@ img {
 
 .nav a:hover {
     color: var(--yellow);
+}
+
+/* Burger */
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background: var(--yellow);
 }
 
 /* Кнопки */
@@ -413,9 +445,10 @@ tr.highlight td {
 
 /* ---------- Футер ---------- */
 .footer {
-    background: var(--navy-dark);
-    color: var(--white);
-    padding: 40px 0;
+    color: var(--navy);
+    flex: 1 0 auto;
+    display: flex;
+    width: 100%;
     text-align: center;
 }
 
@@ -424,11 +457,126 @@ tr.highlight td {
 }
 
 .footer small {
-    color: #aab3c5;
+    color: #1d2433;
 }
 
-/* ---------- Планшет і десктоп ---------- */
+@media (max-width: 767px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        padding-inline: 12px;
+    }
+
+    .hero__inner,
+    .two-col,
+    .pricing-grid,
+    .card,
+    .table-wrap,
+    .gallery,
+    .gallery > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .header__inner {
+        padding-inline: 12px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .logo {
+        text-align: left;
+    }
+
+    .nav-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav {
+        flex-basis: 100%;
+        display: none;
+        width: 100%;
+    }
+
+    .nav.is-open {
+        display: block;
+    }
+
+    .nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 8px;
+    }
+
+    .nav li {
+        min-width: 0;
+    }
+
+    .nav a {
+        display: block;
+        padding: 6px 4px;
+        text-align: center;
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .header .btn {
+        width: 100%;
+        text-align: center;
+        padding-inline: 12px;
+    }
+
+    .hero h1 {
+        font-size: 1.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .btn--big {
+        width: 100%;
+        text-align: center;
+        padding-inline: 16px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    th,
+    td {
+        padding: 8px 6px;
+    }
+
+    .note {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* Планшет і десктоп */
 @media (min-width: 768px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .nav {
+        display: block;
+        width: auto;
+    }
+
     .hero {
         padding: 80px 0;
     }

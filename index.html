@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Scavo – RC Arena i Sensor Zone</title>
     <link rel="stylesheet" href="style.css">
     <meta name="description"
@@ -25,7 +24,17 @@
         <div class="container header__inner">
             <a class="logo" href="#top">SCAVO</a>
 
-            <nav class="nav" aria-label="Menu główne">
+            <button class="nav-toggle"
+            type="button"
+            aria-label="Otwórz menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+            <nav class="nav" id="main-nav" aria-label="Menu główne">
                 <ul>
                     <li><a href="#o-nas">O nas</a></li>
                     <li><a href="#cennik">Cennik</a></li>
@@ -52,8 +61,7 @@
                     <a class="btn btn--big" href="#REZERWACJA" target="_blank" rel="noopener">Zarezerwuj miejsce</a>
                 </div>
 
-                <!-- ФОТО: заміни на <img class="photo" src="img/hero.jpg" alt="Koparka RC w piaskownicy"> -->
-                <div class="ph" role="img" aria-label="Miejsce na zdjęcie główne">Zdjęcie główne</div>
+                <img class="photo" src="img/trucks.jpg" alt="Koparka RC w piaskownicy">
             </div>
         </div>
 
@@ -68,8 +76,8 @@
                 </p>
 
                 <div class="two-col">
-                    <!-- ФОТО: заміни на <img class="photo" src="img/o-nas.jpg" alt="Wnętrze Scavo"> -->
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie lokalu">Zdjęcie lokalu</div>
+                    <img class="photo" src="img/front.jpg" alt="Wnętrze Scavo">
+                    
 
                     <ul class="features" style="grid-template-columns: 1fr;">
                         <li>
@@ -342,12 +350,11 @@
     <footer class="footer">
         <div class="container">
             <p><strong>SCAVO</strong></p>
-            <!-- ДОДАЙ адресу, телефон і години роботи, якщо потрібно:
-           <p>ul. Przykładowa 1, 00-000 Miasto · tel. +48 000 000 000</p> -->
             <small>© 2026 Scavo. Wszelkie prawa zastrzeżone.</small>
         </div>
     </footer>
 
+    <script src="script.js"></script>
     </body>
 
 </html>
