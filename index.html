@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scavo – RC Arena i Sensor Zone</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="Zarezerwuj miejsce i zdalnie sterowaną maszynę budowlaną: koparkę, spychacz i inne. RC Arena i Sensor Zone dla dzieci i dorosłych.">
+
+    <!--
+    ІНСТРУКЦІЯ (для тебе, на сайті цього не видно):
+    1. ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ: знайди у файлі всі href="#REZERWACJA" і заміни # REZERWACJA на повне посилання,
+       наприклад href="https://twoj-system-rezerwacji.pl". Таких кнопок три (шапка, блок "Jak zarezerwować", футер).
+    2. ФОТО: кожна заглушка це <div class="ph">...</div>. Заміни її на:
+       <img class="photo" src="img/nazwa.jpg" alt="Опис фото">
+    3. ВІДЕО: заміни шлях у <source src="video/jak-zarezerwowac.mp4"> на свій файл.
+       Якщо відео на YouTube, дивись коментар у розділі "Jak zarezerwować".
+    4. Усі стилі лежать нижче в <style>. JavaScript на сторінці немає.
+  -->
+
+    <!-- ===================== ШАПКА ===================== -->
+    <header class="header">
+        <div class="container header__inner">
+            <a class="logo" href="#top">SCAVO</a>
+
+            <nav class="nav" aria-label="Menu główne">
+                <ul>
+                    <li><a href="#o-nas">O nas</a></li>
+                    <li><a href="#cennik">Cennik</a></li>
+                    <li><a href="#jak-zarezerwowac">Jak zarezerwować</a></li>
+                    <li><a href="#rc-arena">RC Arena</a></li>
+                    <li><a href="#sensor-zone">Strefa dla dzieci</a></li>
+                </ul>
+            </nav>
+
+            <!-- ВСТАВ ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ замість #REZERWACJA -->
+            <a class="btn" href="#REZERWACJA" target="_blank" rel="noopener">Zarezerwuj stolik</a>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===================== HERO ===================== -->
+        <div class="hero">
+            <div class="container hero__inner">
+                <div>
+                    <h1>Zdalnie sterowane <span>koparki i spychacze</span> w prawdziwym piasku</h1>
+                    <p>Zarezerwuj miejsce i maszynę, a potem baw się z dziećmi albo ze znajomymi.</p>
+                    <!-- ВСТАВ ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ замість #REZERWACJA -->
+                    <a class="btn btn--big" href="#REZERWACJA" target="_blank" rel="noopener">Zarezerwuj miejsce</a>
+                </div>
+
+                <!-- ФОТО: заміни на <img class="photo" src="img/hero.jpg" alt="Koparka RC w piaskownicy"> -->
+                <div class="ph" role="img" aria-label="Miejsce na zdjęcie główne">Zdjęcie główne</div>
+            </div>
+        </div>
+
+        <!-- ===================== 1. ІНФОРМАЦІЯ ПРО ЗАКЛАД ===================== -->
+        <section id="o-nas">
+            <div class="container">
+                <h2>O nas</h2>
+                <p class="lead">
+                    Scavo to miejsce, w którym rezerwujesz stanowisko i zdalnie sterowaną maszynę budowlaną:
+                    koparkę, spychacz, ładowarkę i inne. Przyjdź z dzieckiem, ze znajomymi albo z drugą połową
+                    i bawcie się razem na piaszczystej arenie.
+                </p>
+
+                <div class="two-col">
+                    <!-- ФОТО: заміни на <img class="photo" src="img/o-nas.jpg" alt="Wnętrze Scavo"> -->
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie lokalu">Zdjęcie lokalu</div>
+
+                    <ul class="features" style="grid-template-columns: 1fr;">
+                        <li>
+                            <strong>Maszyny RC</strong>
+                            Koparki, spychacze i inne pojazdy budowlane do samodzielnego sterowania.
+                        </li>
+                        <li>
+                            <strong>Dla dzieci i dorosłych</strong>
+                            Graj z dziećmi, w gronie znajomych albo w dwójkę.
+                        </li>
+                        <li>
+                            <strong>Rezerwacja online</strong>
+                            Wybierz termin, czas zabawy i liczbę osób w systemie rezerwacji.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. ТАРИФИ І ЦІНИ ===================== -->
+        <section id="cennik" class="section--alt">
+            <div class="container">
+                <h2>Cennik</h2>
+                <p class="lead">Wybierz pakiet czasu dla jednego dziecka albo skorzystaj z cen grupowych.</p>
+
+                <!-- Основні тарифи -->
+                <div class="pricing-grid">
+                    <div class="card card--dark">
+                        <h3>Scavo RC Arena</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <caption class="sr-only" style="position:absolute;left:-9999px;">Cennik RC Arena dla 1
+                                    dziecka</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Pakiet</th>
+                                        <th scope="col">Czas</th>
+                                        <th scope="col" class="price">Cena (1 dziecko)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Start</td>
+                                        <td>45 min</td>
+                                        <td class="price">40 zł</td>
+                                    </tr>
+                                    <tr class="highlight">
+                                        <td>Fun <span class="badge">Polecamy!</span></td>
+                                        <td>90 min</td>
+                                        <td class="price">65 zł</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Power</td>
+                                        <td>2 h</td>
+                                        <td class="price">80 zł</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Max</td>
+                                        <td>3 h</td>
+                                        <td class="price">100 zł</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card card--dark">
+                        <h3>Scavo Sensor Zone</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <caption class="sr-only" style="position:absolute;left:-9999px;">Cennik Sensor Zone dla
+                                    1 dziecka</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Pakiet</th>
+                                        <th scope="col">Czas</th>
+                                        <th scope="col" class="price">Cena (1 dziecko)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Start</td>
+                                        <td>1 h</td>
+                                        <td class="price">25 zł</td>
+                                    </tr>
+                                    <tr class="highlight">
+                                        <td>Fun <span class="badge">Polecamy!</span></td>
+                                        <td>2 h</td>
+                                        <td class="price">35 zł</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Power</td>
+                                        <td>3 h</td>
+                                        <td class="price">45 zł</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="note">Aktywny rodzic: <strong>+ 20 zł</strong></p>
+
+                <!-- Ціни для груп: RC Arena -->
+                <h3 class="subhead">RC Arena – ceny dla grup</h3>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <caption class="sr-only" style="position:absolute;left:-9999px;">Ceny grupowe RC Arena
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Czas</th>
+                                    <th scope="col" class="price">2 dzieci</th>
+                                    <th scope="col" class="price">3 dzieci</th>
+                                    <th scope="col" class="price">4 dzieci</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">45 min</th>
+                                    <td class="price">70 zł</td>
+                                    <td class="price">100 zł</td>
+                                    <td class="price">125 zł</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">90 min</th>
+                                    <td class="price">120 zł</td>
+                                    <td class="price">175 zł</td>
+                                    <td class="price">225 zł</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">120 min</th>
+                                    <td class="price">150 zł</td>
+                                    <td class="price">220 zł</td>
+                                    <td class="price">280 zł</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">180 min</th>
+                                    <td class="price">190 zł</td>
+                                    <td class="price">280 zł</td>
+                                    <td class="price">360 zł</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Ціни для груп: 2 ZONE -->
+                <h3 class="subhead">2 ZONE – ceny dla grup</h3>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <caption class="sr-only" style="position:absolute;left:-9999px;">Ceny pakietu 2 ZONE
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Czas</th>
+                                    <th scope="col" class="price">1 dziecko</th>
+                                    <th scope="col" class="price">2 dzieci</th>
+                                    <th scope="col" class="price">3 dzieci</th>
+                                    <th scope="col" class="price">4 dzieci</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">90 min</th>
+                                    <td class="price">80 zł</td>
+                                    <td class="price">140 zł</td>
+                                    <td class="price">200 zł</td>
+                                    <td class="price">260 zł</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">180 min</th>
+                                    <td class="price">120 zł</td>
+                                    <td class="price">200 zł</td>
+                                    <td class="price">290 zł</td>
+                                    <td class="price">390 zł</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. ВІДЕО-ІНСТРУКЦІЯ ===================== -->
+        <section id="jak-zarezerwowac">
+            <div class="container">
+                <h2>Jak zarezerwować</h2>
+                <p class="lead">Obejrzyj krótki film i zarezerwuj termin w kilka minut.</p>
+
+                <div class="video-wrap">
+                    <!-- ВІДЕО: заміни шлях на свій файл. Постер (кадр до запуску) можна прибрати, якщо його немає. -->
+                    <video controls preload="metadata" poster="img/film-poster.jpg">
+                        <source src="video/jak-zarezerwowac.mp4" type="video/mp4">
+                        Twoja przeglądarka nie obsługuje odtwarzania wideo.
+                    </video>
+
+                    <!--
+            ЯКЩО ВІДЕО НА YOUTUBE: видали блок <video>...</video> вище і встав замість нього:
+            <iframe src="https://www.youtube.com/embed/ID_FILMU" title="Jak zarezerwować stolik"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+          -->
+                </div>
+
+                <!-- Короткі кроки під відео. Змінь під свою реальну процедуру. -->
+                <ol class="steps">
+                    <li>Kliknij „Zarezerwuj stolik”.</li>
+                    <li>Wybierz dzień, godzinę i czas zabawy.</li>
+                    <li>Podaj liczbę dzieci oraz opcję aktywnego rodzica.</li>
+                    <li>Potwierdź rezerwację i przyjdź na wybrany termin.</li>
+                </ol>
+
+                <div class="center">
+                    <!-- ВСТАВ ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ замість #REZERWACJA -->
+                    <a class="btn btn--big" href="#REZERWACJA" target="_blank" rel="noopener">Zarezerwuj stolik</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. ЗОНА RC ===================== -->
+        <section id="rc-arena" class="section--alt">
+            <div class="container">
+                <h2>Strefa RC Arena</h2>
+                <p class="lead">
+                    Arena z piaskiem i przeszkodami, na której sterujesz prawdziwie wyglądającymi maszynami:
+                    koparką, spychaczem i innymi pojazdami. Możesz grać sam, z dzieckiem albo ze znajomymi.
+                </p>
+
+                <!-- ФОТО: заміни кожну заглушку на <img class="photo" src="img/rc-1.jpg" alt="Opis"> -->
+                <div class="gallery">
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 1">RC Arena – zdjęcie 1</div>
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 2">RC Arena – zdjęcie 2</div>
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 3">RC Arena – zdjęcie 3</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. ДИТЯЧА ЗОНА ===================== -->
+        <section id="sensor-zone">
+            <div class="container">
+                <h2>Strefa dla dzieci – Sensor Zone</h2>
+                <p class="lead">
+                    Osobna strefa zabaw dla dzieci z elementami sensorycznymi. Dzieci mogą swobodnie się bawić,
+                    odkrywać nowe faktury i spędzać czas aktywnie w bezpiecznej przestrzeni.
+                </p>
+
+                <!-- ФОТО: заміни кожну заглушку на <img class="photo" src="img/sensor-1.jpg" alt="Opis"> -->
+                <div class="gallery">
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie Sensor Zone 1">Sensor Zone – zdjęcie 1
+                    </div>
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie Sensor Zone 2">Sensor Zone – zdjęcie 2
+                    </div>
+                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie Sensor Zone 3">Sensor Zone – zdjęcie 3
+                    </div>
+                </div>
+
+                <div class="center">
+                    <!-- ВСТАВ ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ замість #REZERWACJA -->
+                    <a class="btn btn--big" href="#REZERWACJA" target="_blank" rel="noopener">Zarezerwuj stolik</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== ФУТЕР ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <p><strong>SCAVO</strong></p>
+            <!-- ДОДАЙ адресу, телефон і години роботи, якщо потрібно:
+           <p>ul. Przykładowa 1, 00-000 Miasto · tel. +48 000 000 000</p> -->
+            <small>© 2026 Scavo. Wszelkie prawa zastrzeżone.</small>
+        </div>
+    </footer>
+
+    </body>
+
+</html>
