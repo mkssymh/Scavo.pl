@@ -227,7 +227,7 @@ section h2::after {
 }
 
 .lead {
-    max-width: 65ch;
+    max-width: 150ch;
     margin: 16px 0 0;
     font-size: 1.05rem;
 }
@@ -447,12 +447,131 @@ tr.highlight td {
     margin-top: 28px;
 }
 
-/* ---------- Галереї ---------- */
-.gallery {
+/* ---------- Каруселі ---------- */
+.carousel {
+    position: relative;
+    width: 100vw;
+    margin: 28px 0 0 calc(50% - 50vw);
+}
+
+.carousel__viewport {
+    position: relative;
+    width: calc(100% - 112px);
+    margin-inline: auto;
+    aspect-ratio: 3.5 / 1;
+}
+
+.carousel__slides {
+    position: absolute;
+    inset: 0;
+}
+
+.carousel__slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 31%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.84);
+    transition: left 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+.carousel__slide.is-previous {
+    left: 16%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.carousel__slide.is-active {
+    z-index: 2;
+    left: 50%;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1.18);
+}
+
+.carousel__slide.is-next {
+    left: 84%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.carousel__controls {
+    display: block;
+    position: absolute;
+    inset-inline: -20px;
+    top: 50%;
+    height: 0;
+    pointer-events: none;
+}
+
+.carousel__button {
+    position: absolute;
+    top: 0;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-top: 28px;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--navy);
+    box-shadow: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translateY(-50%);
+}
+
+.carousel__button::before {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-top: 3px solid currentColor;
+    border-left: 3px solid currentColor;
+}
+
+.carousel__button--previous {
+    left: 0;
+}
+
+.carousel__button--previous::before {
+    transform: rotate(-45deg);
+}
+
+.carousel__button--next {
+    right: 0;
+}
+
+.carousel__button--next::before {
+    transform: rotate(135deg);
+}
+
+.carousel__button:hover {
+    background: transparent;
+    color: var(--navy);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.carousel__button:focus-visible {
+    outline: 3px solid var(--navy-dark);
+    outline-offset: 3px;
+}
+
+.carousel__counter {
+    display: none;
+    width: calc(100% - 80px);
+    max-width: 500px;
+    margin: 8px auto 0;
+    text-align: center;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.carousel.is-ready .carousel__counter {
+    display: block;
 }
 
 /* ---------- Футер ---------- */
@@ -519,13 +638,35 @@ tr.highlight td {
         padding-inline: 12px;
     }
 
+    .carousel__viewport {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+    }
+
+    .carousel__controls {
+        inset-inline: 8px;
+        z-index: 3;
+    }
+
+    .carousel__slide,
+    .carousel__slide.is-active {
+        width: 100%;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .carousel__slide.is-previous,
+    .carousel__slide.is-next {
+        opacity: 0;
+    }
+
     .hero__inner,
     .two-col,
     .pricing-grid,
     .card,
     .table-wrap,
-    .gallery,
-    .gallery > * {
+    .carousel > *,
+    .carousel__slides,
+    .carousel__slide {
         min-width: 0;
         max-width: 100%;
     }
@@ -602,6 +743,11 @@ tr.highlight td {
 
     .card {
         padding: 16px;
+    }
+
+    .carousel__button {
+        width: 40px;
+        height: 40px;
     }
 
     th,

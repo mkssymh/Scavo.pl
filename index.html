@@ -4,19 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Scavo – RC Arena i Sensor Zone</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=carousel-5">
     <meta name="description"
         content="Zarezerwuj miejsce i zdalnie sterowaną maszynę budowlaną: koparkę, spychacz i inne. RC Arena i Sensor Zone dla dzieci i dorosłych.">
 
     <!--
     ІНСТРУКЦІЯ (для тебе, на сайті цього не видно):
     1. ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ: знайди у файлі всі href="#REZERWACJA" і заміни # REZERWACJA на повне посилання,
-       наприклад href="https://twoj-system-rezerwacji.pl". Таких кнопок три (шапка, блок "Jak zarezerwować", футер).
+       наприклад href="https://twoj-system-rezerwacji.pl". Кнопки є в шапці, блоці "Urodziny" та футері.
     2. ФОТО: кожна заглушка це <div class="ph">...</div>. Заміни її на:
        <img class="photo" src="img/nazwa.jpg" alt="Опис фото">
-    3. ВІДЕО: заміни шлях у <source src="video/jak-zarezerwowac.mp4"> на свій файл.
-       Якщо відео на YouTube, дивись коментар у розділі "Jak zarezerwować".
-    4. Усі стилі лежать нижче в <style>. JavaScript на сторінці немає.
+    3. Усі стилі лежать у style.css. JavaScript на сторінці підключено окремо.
   -->
 
     <!-- ===================== ШАПКА ===================== -->
@@ -40,7 +38,7 @@
                 <ul>
                     <li><a href="#o-nas">O nas</a></li>
                     <li><a href="#cennik">Cennik</a></li>
-                    <li><a href="#jak-zarezerwowac">Jak zarezerwować</a></li>
+                    <li><a href="#urodziny">Urodziny</a></li>
                     <li><a href="#rc-arena">RC Arena</a></li>
                     <li><a href="#sensor-zone">Strefa dla dzieci</a></li>
                 </ul>
@@ -57,8 +55,8 @@
         <div class="hero">
             <div class="container hero__inner">
                 <div>
-                    <h1>Zdalnie sterowane <span>koparki i spychacze</span> w prawdziwym piasku</h1>
-                    <p>Zarezerwuj miejsce i maszynę, a potem baw się z dziećmi albo ze znajomymi.</p>
+                    <h1>Przejmij stery w <span>SCAVO</span>!</h1>
+                    <p>Wskocz za stery koparki, załaduj wywrotkę i sprawdź, czy pokonasz cały tor autem terenowym. W SCAVO na warszawskim Ursynowie to Ty decydujesz, dokąd pojedzie maszyna i jakie zadanie wykonasz jako pierwsze.</p>
                     <!--РЕЗЕРВАЦІЯ-->
                     <a class="btn btn--big" href="https://scavo.bookero.pl/" target="_blank" rel="noopener">Zarezerwuj zabawę</a>
                 </div>
@@ -70,11 +68,11 @@
         <!-- ===================== 1. ІНФОРМАЦІЯ ПРО ЗАКЛАД ===================== -->
         <section id="o-nas">
             <div class="container">
-                <h2>O nas</h2>
+                <h2>Arena RC w Warszawie. Każdy przejazd to Twoja decyzja.</h2>
                 <p class="lead">
-                    Scavo to miejsce, w którym rezerwujesz stanowisko i zdalnie sterowaną maszynę budowlaną:
-                    koparkę, spychacz, ładowarkę i inne. Przyjdź z dzieckiem, ze znajomymi albo z drugą połową
-                    i bawcie się razem na piaszczystej arenie.
+                    Na arenie SCAVO bierzesz do ręki pilot i testujesz zdalnie sterowane pojazdy na torze. Koparka daje frajdę, kiedy uda Ci się nabrać pełną łyżkę i załadować wywrotkę. 
+                    Wywrotka wymaga wyczucia, gdy wieziesz ładunek przez nierówności. 
+                    A za kierownicą terenówki szybko się przekonasz, że czasem wystarczy odrobina gazu, żeby pokonać przeszkodę.
                 </p>
 
                 <div class="two-col">
@@ -84,11 +82,14 @@
                     <ul class="features" style="grid-template-columns: 1fr;">
                         <li>
                             <strong>Maszyny RC</strong>
-                            Koparki, spychacze i inne pojazdy budowlane do samodzielnego sterowania.
+                            Możesz pojeździć we własnym tempie albo wciągnąć znajomych do wspólnej zabawy. 
+                            Spróbujcie przewieźć ładunek bez rozsypania go po drodze albo sprawdźcie, kto znajdzie najlepszy przejazd przez tor.
                         </li>
                         <li>
-                            <strong>Dla dzieci i dorosłych</strong>
-                            Graj z dziećmi, w gronie znajomych albo w dwójkę.
+                            <strong>Co jakiś czas zmieniamy trasę</strong>
+                            Przestawiamy przeszkody, zmieniamy układ przejazdów, a czasem także nawierzchnię. 
+                            Podjazd, który ostatnio brałeś z rozpędu, może ustąpić miejsca ciasnemu przejazdowi, w którym liczy się precyzja. 
+                            Przy kolejnej wizycie możesz więc odkryć nową trasę, nawet jeśli wybierzesz ten sam pojazd.
                         </li>
                         <li>
                             <strong>Rezerwacja online</strong>
@@ -103,7 +104,12 @@
         <section id="cennik" class="section--alt">
             <div class="container">
                 <h2>Cennik</h2>
-                <p class="lead">Wybierz pakiet czasu dla jednego dziecka albo skorzystaj z cen grupowych.</p>
+                <h3>Jaki bilet wybrać w SCAVO?</h3>
+                <p class="lead">Wybór biletu zależy od wieku dziecka i tego, jak chcecie spędzić czas. Sprawdź, która opcja będzie najlepsza dla Was!</p>
+                <p><b>Dzieci 0-5 lat:</b></p>
+                    Możecie wybrać RC Arenę (zabawa wspólnie z rodzicem na jednym pilocie), strefę sensoryczną lub SCAVO 2 ZONE, czyli obie strefy w jednym bilecie.
+                <p><b>Dzieci od 6 lat:</b></p>
+                    Korzystają z RC Areny i mają własny pilot. Jeśli rodzic też chce sterować maszyną, potrzebuje osobnego biletu.
 
                 <!-- Основні тарифи -->
                 <div class="pricing-grid">
@@ -184,7 +190,8 @@
                 <p class="note">Aktywny rodzic: <strong>+ 20 zł</strong></p>
 
                 <!-- Ціни для груп: RC Arena -->
-                <h3 class="subhead">RC Arena – ceny dla grup</h3>
+                <h3 class="subhead">RC Arena – Przychodzicie z 2 lub więcej dzieci?</h3>
+                <p>Jeśli wszystkie dzieci chcą bawić się tylko w RC Arenie, wybierzcie pakiet rodzinny — niezależnie od wieku dzieci.</p>
                 <div class="card">
                     <div class="table-wrap">
                         <table>
@@ -230,6 +237,10 @@
 
                 <!-- Ціни для груп: 2 ZONE -->
                 <h3 class="subhead">2 ZONE – ceny dla grup</h3>
+                <p>Dzieci w różnym wieku i różne plany?</p>
+                <p>Jeśli młodsze dziecko chce korzystać z obu stref, a starsze tylko z RC Areny, kupcie osobno <b>SCAVO 2 ZONE</b> dla młodszego i bilet RC Arena dla starszego.
+                    Pamiętaj: w RC Arenie dzieci od 6 lat mają własny pilot, a dodatkowy pilot dla rodzica w pakiecie rodzinnym kosztuje tylko
+                    20 zł.</p>
                 <div class="card">
                     <div class="table-wrap">
                         <table>
@@ -266,38 +277,61 @@
             </div>
         </section>
 
-        <!-- ===================== 3. ВІДЕО-ІНСТРУКЦІЯ ===================== -->
-        <section id="jak-zarezerwowac">
+        <!-- ===================== 3. УРОДИНИ ===================== -->
+        <section id="urodziny" class="section--alt">
             <div class="container">
-                <h2>Jak zarezerwować</h2>
-                <p class="lead">Obejrzyj krótki film i zarezerwuj termin w kilka minut.</p>
+                <h2>Urodziny w SCAVO – dziś solenizant przejmuje stery!</h2>
+                <p class="lead">
+                    Kto pierwszy załaduje wywrotkę? Komu uda się przewieźć ładunek przez tor? Na urodzinach w SCAVO solenizant i jego goście chwytają za piloty i wspólnie ruszają do zabawy. 
+                    Na warszawskim Ursynowie czekają na nich zdalnie sterowane koparki, wywrotki i auta terenowe oraz zadania, w których przydaje się współpraca.
+                </p>
 
-                <div class="video-wrap">
-                    <!-- ВІДЕО: заміни шлях на свій файл. Постер (кадр до запуску) можна прибрати, якщо його немає. -->
-                    <video controls preload="metadata" poster="img/film-poster.jpg">
-                        <source src="video/jak-zarezerwowac.mp4" type="video/mp4">
-                        Twoja przeglądarka nie obsługuje odtwarzania wideo.
-                    </video>
-
-                    <!--
-            ЯКЩО ВІДЕО НА YOUTUBE: видали блок <video>...</video> вище і встав замість нього:
-            <iframe src="https://www.youtube.com/embed/ID_FILMU" title="Jak zarezerwować stolik"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-          -->
+                <div class="carousel" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia z urodzin w SCAVO">
+                    <div class="carousel__viewport">
+                        <div class="carousel__slides" id="urodziny-slides">
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="1 z 3">
+                                <img class="photo" src="img/hb1.jpg" alt="Opis">
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="2 z 3">
+                                <div class="ph" role="img" aria-label="Zdjęcie z urodzin w SCAVO 2">Urodziny w SCAVO – zdjęcie 2</div>
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="3 z 3">
+                                <div class="ph" role="img" aria-label="Zdjęcie z urodzin w SCAVO 3">Urodziny w SCAVO – zdjęcie 3</div>
+                            </div>
+                        </div>
+                        <div class="carousel__controls">
+                            <button class="carousel__button carousel__button--previous" type="button" aria-label="Poprzednie zdjęcie" aria-controls="urodziny-slides"></button>
+                            <button class="carousel__button carousel__button--next" type="button" aria-label="Następne zdjęcie" aria-controls="urodziny-slides"></button>
+                        </div>
+                    </div>
+                    <span class="carousel__counter" aria-live="polite" aria-atomic="true">1 / 3</span>
                 </div>
 
-                <!-- Короткі кроки під відео. Змінь під свою реальну процедуру. -->
-                <ol class="steps">
-                    <li>Kliknij „Zarezerwuj stolik”.</li>
-                    <li>Wybierz dzień, godzinę i czas zabawy.</li>
-                    <li>Podaj liczbę dzieci oraz opcję aktywnego rodzica.</li>
-                    <li>Potwierdź rezerwację i przyjdź na wybrany termin.</li>
-                </ol>
+                <ul class="features" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                    <li>
+                        <strong>Trzy godziny na zabawę, tort i wspólne zdjęcia</strong>
+                        Na czas przyjęcia rezerwujemy arenę RC na wyłączność dla Waszej grupy. 
+                        Animator wprowadzi dzieci do zabawy i poprowadzi zadania na torze. 
+                        Będzie też czas na swobodną jazdę, przerwę przy urodzinowym stole i wspólne „Sto lat!”.
+                    </li>
+                    <li>
+                        W pakiecie przygotowujemy udekorowany stół, miejsce do zdjęć oraz przekąski i napoje dla dzieci. 
+                            Na stole pojawią się m.in. popcorn, chipsy, paluszki, słodkie przekąski, sok i woda. 
+                            Tort możecie przywieźć ze sobą.
+                    </li>
+                    <li>
+                        <strong>Dodatki do przyjęcia</strong>
+                        Jeśli chcecie zamówić coś na ciepło, możecie wybrać ZAPI PARTY BOX z 20 mini zapiekankami, frytkami, nuggetsami i paluszkami serowymi. 
+                        Do przyjęcia można też zamówić piniatę, zaproszenia lub balony z helem.
+                    </li>
+                    <li>
+                        Pakiet urodzinowy kosztuje <b>100 zł</b> za dziecko i obejmuje <b>3 godziny</b> przyjęcia.
+                        Napisz do nas i podaj preferowaną datę, wiek solenizanta oraz przybliżoną liczbę gości. Sprawdzimy dostępność i wspólnie ustalimy szczegóły przyjęcia.
+                    </li>
+                </ul>
 
                 <div class="center">
-                    <!-- ВСТАВ ПОСИЛАННЯ НА РЕЗЕРВАЦІЮ замість #REZERWACJA -->
-                    <a class="btn btn--big" href="https://scavo.bookero.pl/" target="_blank" rel="noopener">Zarezerwuj zabawę</a>
+                    <a class="btn btn--big" href="https://scavo.bookero.pl/" target="_blank" rel="noopener">Zarezerwuj urodziny</a>
                 </div>
             </div>
         </section>
@@ -305,17 +339,32 @@
         <!-- ===================== 4. ЗОНА RC ===================== -->
         <section id="rc-arena" class="section--alt">
             <div class="container">
-                <h2>Strefa RC Arena</h2>
+                <h2>Jeden tor, wiele pomysłów na zabawę</h2>
                 <p class="lead">
-                    Arena z piaskiem i przeszkodami, na której sterujesz prawdziwie wyglądającymi maszynami:
-                    koparką, spychaczem i innymi pojazdami. Możesz grać sam, z dzieckiem albo ze znajomymi.
+                    Zbudujcie razem trasę, przewieźcie ładunek na drugi koniec toru albo sprawdźcie, komu uda się przejechać przez przeszkody za pierwszym razem. Na arenie czekają zdalnie sterowane koparki, wywrotki i auta terenowe.
+                    Co jakiś czas zmieniamy układ i nawierzchnię toru, więc przy kolejnej wizycie mogą czekać na Was nowe wyzwania.
                 </p>
 
                 <!-- ФОТО: заміни кожну заглушку на <img class="photo" src="img/rc-1.jpg" alt="Opis"> -->
-                <div class="gallery">
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 1">RC Arena – zdjęcie 1</div>
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 2">RC Arena – zdjęcie 2</div>
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 3">RC Arena – zdjęcie 3</div>
+                <div class="carousel" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia RC Arena">
+                    <div class="carousel__viewport">
+                        <div class="carousel__slides" id="rc-arena-slides">
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="1 z 3">
+                                <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 1">RC Arena – zdjęcie 1</div>
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="2 z 3">
+                                <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 2">RC Arena – zdjęcie 2</div>
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="3 z 3">
+                                <div class="ph" role="img" aria-label="Miejsce na zdjęcie RC Arena 3">RC Arena – zdjęcie 3</div>
+                            </div>
+                        </div>
+                        <div class="carousel__controls">
+                            <button class="carousel__button carousel__button--previous" type="button" aria-label="Poprzednie zdjęcie" aria-controls="rc-arena-slides"></button>
+                            <button class="carousel__button carousel__button--next" type="button" aria-label="Następne zdjęcie" aria-controls="rc-arena-slides"></button>
+                        </div>
+                    </div>
+                    <span class="carousel__counter" aria-live="polite" aria-atomic="true">1 / 3</span>
                 </div>
             </div>
         </section>
@@ -323,20 +372,39 @@
         <!-- ===================== 5. ДИТЯЧА ЗОНА ===================== -->
         <section id="sensor-zone">
             <div class="container">
-                <h2>Strefa dla dzieci – Sensor Zone</h2>
+                <h2>Strefa sensoryczna w SCAVO – tu ciekawość prowadzi do zabawy</h2>
                 <p class="lead">
-                    Osobna strefa zabaw dla dzieci z elementami sensorycznymi. Dzieci mogą swobodnie się bawić,
-                    odkrywać nowe faktury i spędzać czas aktywnie w bezpiecznej przestrzeni.
+                    Co jest miękkie, co ma ciekawą fakturę, a co aż chce się wziąć do ręki jeszcze raz?
+                    W strefie sensorycznej SCAVO dzieci w wieku 0–5 lat mają przestrzeń, żeby odkrywać to po swojemu. 
+                    Mogą dotykać, chwytać, przekładać i wracać do tego, co najbardziej je zaciekawiło.
+                </p>
+                <p><b>Każdy maluch bawi się w swoim tempie</b></p>
+                <p>
+                    Jedno dziecko od razu ruszy na odkrywanie, inne najpierw rozejrzy się z Twoich kolan. 
+                    Możesz usiąść obok, dołączyć do zabawy albo dać maluchowi chwilę na samodzielne odkrywanie. 
+                    Czasem najwięcej radości daje właśnie ta drobna rzecz, którą dziecko samo wypatrzyło i do której wraca przez całą wizytę.
                 </p>
 
                 <!-- ФОТО: заміни кожну заглушку на <img class="photo" src="img/sensor-1.jpg" alt="Opis"> -->
-                <div class="gallery">
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie Sensor Zone 1">Sensor Zone – zdjęcie 1
+                <div class="carousel" role="region" aria-roledescription="karuzela" aria-label="Zdjęcia Strefy Sensorycznej">
+                    <div class="carousel__viewport">
+                        <div class="carousel__slides" id="sensor-zone-slides">
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="1 z 3">
+                                <img class="photo" src="img/kids2.jpg" alt="Opis">
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="2 z 3">
+                                <img class="photo" src="img/kids1.jpg" alt="Opis">
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="3 z 3">
+                                <img class="photo" src="img/kids3.jpg" alt="Opis">
+                            </div>
+                        </div>
+                        <div class="carousel__controls">
+                            <button class="carousel__button carousel__button--previous" type="button" aria-label="Poprzednie zdjęcie" aria-controls="sensor-zone-slides"></button>
+                            <button class="carousel__button carousel__button--next" type="button" aria-label="Następne zdjęcie" aria-controls="sensor-zone-slides"></button>
+                        </div>
                     </div>
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie Sensor Zone 2">Sensor Zone – zdjęcie 2
-                    </div>
-                    <div class="ph" role="img" aria-label="Miejsce na zdjęcie Sensor Zone 3">Sensor Zone – zdjęcie 3
-                    </div>
+                    <span class="carousel__counter" aria-live="polite" aria-atomic="true">1 / 3</span>
                 </div>
 
                 <div class="center">
@@ -363,7 +431,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=carousel-4"></script>
     </body>
 
 </html>
