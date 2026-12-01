@@ -906,21 +906,68 @@ tr.highlight td {
     aspect-ratio: 4 / 3;
 }
 
+.birthday-section__layout {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+}
+
+.birthday-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.birthday-gallery__frame {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+}
+
+.birthday-gallery__frame .photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.birthday-section__button {
+    text-align: right;
+
+}
+
+@media (min-width: 1024px) {
+    .birthday-section__layout {
+        grid-template-columns: minmax(250px, 1.3fr) minmax(0, 1fr);
+        grid-template-areas: "gallery copy";
+    }
+
+    .birthday-gallery {
+        grid-area: gallery;
+        width: 100%;
+        max-width: 840px;
+        justify-self: start;
+    }
+
+    .birthday-section__copy {
+        grid-area: copy;
+    }
+}
+
 @media (min-width: 1024px) {
     .gastro-section__layout {
         grid-template-columns: minmax(0, 1fr) minmax(250px, 1.3fr);
         grid-template-areas: "copy gallery";
+        column-gap: 32px;
     }
 
     .gastro-section__copy {
         grid-area: copy;
+        min-width: 0;
     }
 
     .gastro-gallery {
         grid-area: gallery;
         width: 100%;
-        max-width: 840px;
-        justify-self: end;
-        transform: translateX(50px);
+        max-width: none;
+        justify-self: stretch;
     }
 }
