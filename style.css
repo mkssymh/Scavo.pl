@@ -478,6 +478,14 @@ tr.highlight td {
     will-change: left, opacity, transform;
 }
 
+.photo--exca {
+    object-position: 100%;
+}
+
+.photo--arena3 {
+    object-position: center 100%;
+}
+
 .carousel__slide.is-active .photo {
     cursor: zoom-in;
 }
@@ -871,65 +879,48 @@ tr.highlight td {
     }
 }
 
-/* ---------- Гастро: текст зліва, карусель справа ---------- */
-.gastro {
+.gastro-section__layout {
     display: grid;
-    gap: 32px;
+    gap: 28px;
     align-items: center;
 }
 
-.gastro__text,
-.gastro .carousel {
+.gastro-section__copy p {
+    margin: 16px 0 0;
+}
+
+.gastro-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gastro-gallery__frame {
     min-width: 0;
-}
-
-@media (min-width: 768px) {
-    .gastro {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-/* Карусель у межах блоку (без виходу на всю ширину) */
-.carousel--inline {
     width: 100%;
     margin: 0;
 }
 
-.carousel--inline .carousel__viewport {
+.gastro-gallery__frame .photo {
     width: 100%;
     aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: var(--radius);
 }
 
-.carousel--inline .carousel__slide,
-.carousel--inline .carousel__slide.is-active {
-    width: 100%;
-    transform: translate(-50%, -50%);
-}
+@media (min-width: 1024px) {
+    .gastro-section__layout {
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 1.3fr);
+        grid-template-areas: "copy gallery";
+    }
 
-/* сусідні слайди виїжджають за межі і ховаються */
-.carousel--inline .carousel__slide.is-previous {
-    left: -50%;
-    opacity: 0;
-}
+    .gastro-section__copy {
+        grid-area: copy;
+    }
 
-.carousel--inline .carousel__slide.is-next {
-    left: 150%;
-    opacity: 0;
-}
-
-/* стрілки всередині фото, на світлому кружечку, щоб їх було видно */
-.carousel--inline .carousel__controls {
-    inset-inline: 10px;
-    z-index: 3;
-}
-
-.carousel--inline .carousel__button,
-.carousel--inline .carousel__button:hover {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    .gastro-gallery {
+        grid-area: gallery;
+        width: 100%;
+        max-width: 840px;
+        justify-self: end;
+        transform: translateX(50px);
+    }
 }

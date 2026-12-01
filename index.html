@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Scavo – RC Arena i Sensor Zone</title>
-    <link rel="stylesheet" href="style.css?v=carousel-9">
+    <link rel="stylesheet" href="style.css?v=rc-crop-4">
     <meta name="description"
         content="Zarezerwuj miejsce i zdalnie sterowaną maszynę budowlaną: koparkę, spychacz i inne. RC Arena i Sensor Zone dla dzieci i dorosłych.">
 
@@ -17,7 +17,9 @@
        <img class="photo" src="img/nazwa.jpg" alt="Опис фото">
     3. Усі стилі лежать у style.css. JavaScript на сторінці підключено окремо.
   -->
+</head>
 
+<body>
     <!-- ===================== ШАПКА ===================== -->
     <header class="header">
         <div class="container header__inner">
@@ -40,6 +42,7 @@
                     <li><a href="#urodziny">Urodziny</a></li>
                     <li><a href="#rc-arena">RC Arena</a></li>
                     <li><a href="#sensor-zone">Strefa dla dzieci</a></li>
+                    <li><a href="#gastro">Gastro</a></li>
                 </ul>
             </nav>
 
@@ -374,22 +377,28 @@
                     <div class="carousel__viewport">
                         <div class="carousel__slides" id="rc-arena-slides">
                             <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="1 z 3">
-                                <img class="photo" src="img/arena1.jpg" alt="Opis">
+                                <img class="photo" src="img/arena1.jpg" alt="arena1">
                             </div>
                             <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="2 z 3">
-                                <img class="photo" src="img/arena2.jpg" alt="Opis">
+                                <img class="photo" src="img/arena2.jpg" alt="arena2">
                             </div>
-                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="3 z 3">
-                                <img class="photo" src="img/arena3.jpg" alt="Opis">
+                            <div class="carousel__slide carousel__slide--lower-focus" role="group" aria-roledescription="slajd" aria-label="3 z 3">
+                                <img class="photo photo--arena3" src="img/arena3.jpg" alt="arena3">
                             </div>
                             <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="4 z 3">
-                                <img class="photo" src="img/arena4.jpg" alt="Opis">
+                                <img class="photo" src="img/arena4.jpg" alt="arena4">
                             </div>
                             <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="5 z 3">
-                                <img class="photo" src="img/arena5.jpg" alt="Opis">
+                                <img class="photo" src="img/arena5.jpg" alt="arena5">
                             </div>
                             <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="6 z 3">
-                                <img class="photo" src="img/arena6.jpg" alt="Opis">
+                                <img class="photo" src="img/arena6.jpg" alt="arena6">
+                            </div>
+                            <div class="carousel__slide carousel__slide--lower-focus" role="group" aria-roledescription="slajd" aria-label="7 z 3">
+                                <img class="photo photo--exca" src="img/exca.jpg" alt="excavator">
+                            </div>
+                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="8 z 3">
+                                <img class="photo" src="img/arena.truck.jpg" alt="truck">
                             </div>
                         </div>
                         <div class="carousel__controls">
@@ -452,48 +461,33 @@
             </div>
         </section>
 
-        <!-- ===================== 6. ГАСТРО ===================== -->
-        <section id="gastro" class="section--alt">
-            <div class="container gastro">
-                <div class="gastro__text">
-                    <h2>Wskocz na zapiekankę w SCAVO!</h2>
-                    <p class="lead">
-                        Złocista, chrupiąca bagietka, roztopiony ser i ulubione dodatki. W strefie gastro SCAVO czekają
-                        na Ciebie gorące zapiekanki w kilku wersjach.
-                        Masz ochotę na klasykę czy na coś z większą porcją dodatków? Wybierz swoją ulubioną i zrób sobie
-                        pyszną przerwę między przejazdami na arenie RC.
+        <!-- ===================== 6. GASTRO ===================== -->
+        <section id="gastro" class="section--alt gastro-section">
+            <div class="container gastro-section__layout">
+                <div class="gastro-section__copy">
+                    <h2>Gorąca pizza i chrupiące zapiekanki w SCAVO</h2>
+                    <p>
+                        Ręcznie robiona pizza z rumianymi brzegami, ciągnącym się serem i ulubionymi dodatkami.
+                        Zapiekanki na chrupiącej bagietce, zapieczone pod złocistą warstwą sera. Wszystko podajemy
+                        na gorąco, prosto z pieca.
                     </p>
                     <p>
-                        A jeśli masz ochotę na coś do podjadania, spróbuj naszych zapiekanych frytek.
-                        Świetnie sprawdzą się jako dodatek do zapiekanki albo przekąska do podzielenia się przy stole.
+                        Po zabawie na arenie RC usiądźcie razem przy stole, zamówcie pizzę do podziału albo wybierzcie
+                        swoją ulubioną zapiekankę. A jeśli macie ochotę na coś do przegryzienia, dorzućcie porcję
+                        chrupiących frytek.
                     </p>
                 </div>
-
-                <!-- ФОТО: заміни заглушки на <img class="photo" src="img/gastro-1.jpg" alt="Opis"> -->
-                <div class="carousel carousel--inline" role="region" aria-roledescription="karuzela"
-                    aria-label="Zdjęcia strefy gastro">
-                    <div class="carousel__viewport">
-                        <div class="carousel__slides" id="gastro-slides">
-                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="1 z 3">
-                                <div class="ph" role="img" aria-label="Zapiekanka w SCAVO">Gastro – zdjęcie 1</div>
-                            </div>
-                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="2 z 3">
-                                <div class="ph" role="img" aria-label="Zapiekane frytki">Gastro – zdjęcie 2</div>
-                            </div>
-                            <div class="carousel__slide" role="group" aria-roledescription="slajd" aria-label="3 z 3">
-                                <div class="ph" role="img" aria-label="Strefa gastro SCAVO">Gastro – zdjęcie 3</div>
-                            </div>
-                        </div>
-                        <div class="carousel__controls">
-                            <button class="carousel__button carousel__button--previous" type="button"
-                                aria-label="Poprzednie zdjęcie" aria-controls="gastro-slides"></button>
-                            <button class="carousel__button carousel__button--next" type="button"
-                                aria-label="Następne zdjęcie" aria-controls="gastro-slides"></button>
-                        </div>
-                    </div>
+                <div class="gastro-gallery" role="group" aria-label="Miejsce na zdjęcia pizzy i zapiekanek">
+                    <figure class="gastro-gallery__frame">
+                        <img class="photo" src="img/pizza.jpg" alt="Opis">
+                    </figure>
+                    <figure class="gastro-gallery__frame">
+                        <img class="photo" src="img/zapi.jpg" alt="Opis">
+                    </figure>
                 </div>
             </div>
         </section>
+
     </main>
 
     <!-- ===================== ФУТЕР ===================== -->
@@ -501,12 +495,9 @@
         <div class="container">
             <p><strong>SCAVO</strong></p>
             <div class="footer__socials" aria-label="Media społecznościowe">
-                <a class="footer__social" href="https://www.instagram.com/scavo.pl/" target="_blank" rel="noopener"
-                    aria-label="Instagram Scavo">
+                <a class="footer__social" href="https://www.instagram.com/scavo.pl/" target="_blank" rel="noopener" aria-label="Instagram Scavo">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm8.7 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z">
-                        </path>
+                        <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm8.7 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path>
                     </svg>
                 </a>
             </div>
@@ -518,7 +509,6 @@
         <button class="photo-lightbox__close" type="button" aria-label="Zamknij zdjęcie"></button>
         <img class="photo-lightbox__image" src="" alt="">
     </dialog>
-
     <script src="script.js?v=carousel-8"></script>
     </body>
 
