@@ -647,7 +647,7 @@ tr.highlight td {
     text-align: center;
 }
 
-.footer > .container {
+.footer>.container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -690,6 +690,7 @@ tr.highlight td {
 }
 
 @media (max-width: 767px) {
+
     html,
     body {
         width: 100%;
@@ -728,7 +729,7 @@ tr.highlight td {
     .pricing-grid,
     .card,
     .table-wrap,
-    .carousel > *,
+    .carousel>*,
     .carousel__slides,
     .carousel__slide {
         min-width: 0;
@@ -780,7 +781,7 @@ tr.highlight td {
         overflow-wrap: anywhere;
     }
 
-    .header__inner > .btn {
+    .header__inner>.btn {
         display: none;
     }
 
@@ -868,4 +869,67 @@ tr.highlight td {
     section h2 {
         font-size: 2.3rem;
     }
+}
+
+/* ---------- Гастро: текст зліва, карусель справа ---------- */
+.gastro {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+}
+
+.gastro__text,
+.gastro .carousel {
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .gastro {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Карусель у межах блоку (без виходу на всю ширину) */
+.carousel--inline {
+    width: 100%;
+    margin: 0;
+}
+
+.carousel--inline .carousel__viewport {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.carousel--inline .carousel__slide,
+.carousel--inline .carousel__slide.is-active {
+    width: 100%;
+    transform: translate(-50%, -50%);
+}
+
+/* сусідні слайди виїжджають за межі і ховаються */
+.carousel--inline .carousel__slide.is-previous {
+    left: -50%;
+    opacity: 0;
+}
+
+.carousel--inline .carousel__slide.is-next {
+    left: 150%;
+    opacity: 0;
+}
+
+/* стрілки всередині фото, на світлому кружечку, щоб їх було видно */
+.carousel--inline .carousel__controls {
+    inset-inline: 10px;
+    z-index: 3;
+}
+
+.carousel--inline .carousel__button,
+.carousel--inline .carousel__button:hover {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
