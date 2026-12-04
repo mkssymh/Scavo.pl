@@ -129,3 +129,106 @@ if (photoLightbox) {
         if (event.target === photoLightbox) photoLightbox.close();
     });
 }
+
+const cookieBanner = document.querySelector("#cookie-banner");
+const cookieSettings = document.querySelector("#cookie-settings");
+const cookiePolicy = document.querySelector("#cookie-policy");
+const cookieSettingsForm = document.querySelector("#cookie-settings-form");
+
+if (cookieBanner && cookieSettings && cookiePolicy && cookieSettingsForm) {
+    const cookieSettingsAnalytics = cookieSettingsForm.elements.namedItem("analytics");
+    const cookieSettingsMarketing = cookieSettingsForm.elements.namedItem("marketing");
+    const bannerStatus = document.querySelector("#cookie-banner-status");
+    const settingsStatus = document.querySelector("#cookie-settings-status");
+    const consentStorageKey = "scavo-cookie-consent";
+
+    const readSavedConsent = () => {
+        try {
+            const consent = JSON.parse(localStorage.getItem(consentStorageKey));
+            if (consent && typeof consent.analytics === "boolean" && typeof consent.marketing === "boolean") {
+                return consent;
+            }
+        } catch (error) {
+            console.error("Nie udało się odczytać zapisanej zgody cookies.", error);
+        }
+
+        return null;
+    };
+
+    const savedConsent = readSavedConsent();
+    cookieBanner.hidden = Boolean(savedConsent);
+    if (savedConsent) {
+        cookieSettingsAnalytics.checked = savedConsent.analytics;
+        cookieSettingsMarketing.checked = savedConsent.marketing;
+    }
+
+    const saveConsent = (consent, statusElement) => {
+        window.gtag("consent", "update", {
+            analytics_storage: consent.analytics ? "granted" : "denied",
+            ad_storage: consent.marketing ? "granted" : "denied",
+            ad_user_data: consent.marketing ? "granted" : "denied",
+            ad_personalization: consent.marketing ? "granted" : "denied"
+        });
+
+        try {
+            localStorage.setItem(consentStorageKey, JSON.stringify(consent));
+            return true;
+        } catch (error) {
+            console.error("Nie udało się zapisać zgody cookies.", error);
+            statusElement.textContent = "Nie udało się zapisać wyboru. Sprawdź ustawienia przeglądarki i spróbuj ponownie.";
+            return false;
+        }
+    };
+
+    const acceptConsent = (consent) => {
+        if (saveConsent(consent, bannerStatus)) {
+            cookieBanner.hidden = true;
+            bannerStatus.textContent = "";
+        }
+    };
+
+    document.querySelector("#cookie-accept-all").addEventListener("click", () => {
+        acceptConsent({ analytics: true, marketing: true });
+    });
+
+    document.querySelector("#cookie-necessary-only").addEventListener("click", () => {
+        acceptConsent({ analytics: false, marketing: false });
+    });
+
+    const openSettings = () => {
+        const consent = readSavedConsent();
+        cookieSettingsAnalytics.checked = consent ? consent.analytics : false;
+        cookieSettingsMarketing.checked = consent ? consent.marketing : false;
+        settingsStatus.textContent = "";
+        cookieSettings.showModal();
+    };
+
+    document.querySelector("#cookie-settings-from-banner").addEventListener("click", openSettings);
+    document.querySelector("#cookie-settings-open").addEventListener("click", openSettings);
+
+    cookieSettingsForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const consent = {
+            analytics: cookieSettingsAnalytics.checked,
+            marketing: cookieSettingsMarketing.checked
+        };
+
+        if (saveConsent(consent, settingsStatus)) {
+            cookieSettings.close();
+            cookieBanner.hidden = true;
+            bannerStatus.textContent = "";
+        }
+    });
+
+    document.querySelector("#cookie-settings-close").addEventListener("click", () => cookieSettings.close());
+
+    const openPolicy = (event) => {
+        event.preventDefault();
+        cookiePolicy.showModal();
+    };
+
+    document.querySelector("#cookie-policy-open").addEventListener("click", openPolicy);
+    document.querySelector("#cookie-policy-from-banner").addEventListener("click", openPolicy);
+    document.querySelector("#cookie-policy-from-settings").addEventListener("click", openPolicy);
+    document.querySelector("#cookie-policy-close").addEventListener("click", () => cookiePolicy.close());
+}

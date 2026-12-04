@@ -9,13 +9,34 @@
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+    });
+
+    try {
+        const savedConsent = JSON.parse(localStorage.getItem('scavo-cookie-consent'));
+        if (savedConsent && typeof savedConsent.analytics === 'boolean' && typeof savedConsent.marketing === 'boolean') {
+            gtag('consent', 'update', {
+                analytics_storage: savedConsent.analytics ? 'granted' : 'denied',
+                ad_storage: savedConsent.marketing ? 'granted' : 'denied',
+                ad_user_data: savedConsent.marketing ? 'granted' : 'denied',
+                ad_personalization: savedConsent.marketing ? 'granted' : 'denied'
+            });
+        }
+    } catch (error) {
+        console.error('Nie udało się odczytać zapisanej zgody cookies.', error);
+    }
+
     gtag('js', new Date());
 
     gtag('config', 'G-516KNJ04JH');
     </script>
 
     <title>SCAVO Arena Warszawa - RC Arena i Strefa Sensoryczna</title>
-    <link rel="stylesheet" href="style.css?v=gastro-align-1">
+    <link rel="stylesheet" href="style.css?v=cookie-consent-v1">
     <meta name="description"
         content="Zarezerwuj miejsce i zdalnie sterowaną maszynę budowlaną: koparkę, spychacz i inne. RC Arena i Sensor Zone dla dzieci i dorosłych.">
     <link rel="canonical" href="https://scavo.pl/">
@@ -478,17 +499,73 @@
     <footer class="footer">
         <div class="container">
             <p><strong>SCAVO</strong></p>
+            <div class="footer__cookie-links">
+                <button class="cookie-link" id="cookie-settings-open" type="button">Ustawienia cookies</button>
+                <a class="cookie-link" id="cookie-policy-open" href="#cookie-policy">Polityka cookies</a>
+            </div>
             <small>+48 535 158 488</small>
             <small>ul. Kłobucka 8, lokale U3 i U4, Ursynów, Warszawa</small>
             <small>© 2026 Scavo. Wszelkie prawa zastrzeżone.</small>
         </div>
     </footer>
 
+    <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-banner-title" hidden>
+        <h2 id="cookie-banner-title">Ustawienia cookies</h2>
+        <p>Używamy niezbędnych technologii oraz — za Twoją zgodą — cookies analitycznych i marketingowych. Wybór możesz zmienić w dowolnym momencie.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-button cookie-button--primary" id="cookie-accept-all" type="button">Akceptuję wszystkie</button>
+            <button class="cookie-button" id="cookie-necessary-only" type="button">Tylko niezbędne</button>
+            <button class="cookie-button" id="cookie-settings-from-banner" type="button">Ustawienia</button>
+        </div>
+        <a class="cookie-banner__policy" href="#cookie-policy" id="cookie-policy-from-banner">Polityka cookies</a>
+        <p class="cookie-status" id="cookie-banner-status" role="status" aria-live="polite"></p>
+    </aside>
+
+    <dialog class="cookie-dialog" id="cookie-settings" aria-labelledby="cookie-settings-title">
+        <form id="cookie-settings-form">
+            <h2 id="cookie-settings-title">Ustawienia cookies</h2>
+            <p>Wybierz, na jakie cele wyrażasz zgodę. Niezbędne technologie są zawsze aktywne.</p>
+            <fieldset class="cookie-categories">
+                <legend>Kategorie</legend>
+                <label>
+                    <input type="checkbox" checked disabled>
+                    <span><strong>Niezbędne</strong><small>Zapamiętanie wyboru cookies i podstawowe działanie strony.</small></span>
+                </label>
+                <label>
+                    <input type="checkbox" name="analytics">
+                    <span><strong>Analityczne</strong><small>Google Analytics 4 pomaga nam mierzyć korzystanie ze strony.</small></span>
+                </label>
+                <label>
+                    <input type="checkbox" name="marketing">
+                    <span><strong>Marketingowe</strong><small>Pozwalają na działanie technologii marketingowych Google, jeśli będą używane na stronie.</small></span>
+                </label>
+            </fieldset>
+            <p class="cookie-status" id="cookie-settings-status" role="status" aria-live="polite"></p>
+            <div class="cookie-dialog__actions">
+                <button class="cookie-button cookie-button--primary" type="submit">Zapisz wybór</button>
+                <button class="cookie-button" id="cookie-settings-close" type="button">Anuluj</button>
+                <button class="cookie-link" id="cookie-policy-from-settings" type="button">Polityka cookies</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="cookie-dialog" id="cookie-policy" aria-labelledby="cookie-policy-title">
+        <div>
+            <h2 id="cookie-policy-title">Polityka cookies</h2>
+            <p>Twój wybór zapisujemy w przeglądarce, aby zachować ustawienia przy kolejnej wizycie.</p>
+            <p>Za Twoją zgodą korzystamy z Google Analytics, aby lepiej rozumieć, jak odwiedzający używają strony. Bez zgody Google Analytics nie zapisuje ani nie odczytuje cookies analitycznych. Google może otrzymywać ograniczone informacje o stanie zgody bez użycia cookies.</p>
+            <p>Obecnie strona nie korzysta z technologii marketingowych. Jeśli zostaną dodane, będą działać zgodnie z Twoim wyborem. Zgodę możesz w każdej chwili zmienić, wybierając „Ustawienia cookies” w stopce.</p>
+            <div class="cookie-dialog__actions">
+                <button class="cookie-button cookie-button--primary" id="cookie-policy-close" type="button">Zamknij</button>
+            </div>
+        </div>
+    </dialog>
+
     <dialog class="photo-lightbox" id="photo-lightbox">
         <button class="photo-lightbox__close" type="button" aria-label="Zamknij zdjęcie"></button>
         <img class="photo-lightbox__image" src="" alt="">
     </dialog>
-    <script src="script.js?v=carousel-9"></script>
+    <script src="script.js?v=cookie-consent-v1"></script>
     </body>
 
 </html>
