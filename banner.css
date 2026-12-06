@@ -16,7 +16,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 #banner-close {
@@ -45,7 +45,11 @@
     bottom: 16px;
     left: auto;
     transform: none;
-    aspect-ratio: auto;
+    width: calc(100vw - 32px);
+    aspect-ratio: 2 / 1;
   }
-  #banner img { height: 250px; }
+  #banner img {
+    height: 100%;
+    object-fit: contain;
+  }
 }
