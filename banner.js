@@ -8,7 +8,7 @@
 
   function driveToDirect(url) {
     const m = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : url;
+    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w2000' : url;
   }
 
   fetch(CSV_URL + '&t=' + Date.now())
