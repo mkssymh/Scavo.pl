@@ -1,0 +1,51 @@
+#banner {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  width: min(1120px, calc(100vw - 32px));
+  aspect-ratio: 2 / 1;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#banner-close {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 55px;
+  line-height: 1px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+  cursor: pointer;
+}
+
+
+@media (max-width: 600px) {
+  #banner {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    left: auto;
+    transform: none;
+    aspect-ratio: auto;
+  }
+  #banner img { height: 250px; }
+}
