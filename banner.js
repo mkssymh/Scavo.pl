@@ -1,5 +1,5 @@
 (function () {
-  const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSYasZMEelIUZle9Q3LMJohf2oNrMjPxElAEDwQF6c78eU4rkh0jqn23h5D2oCRL_9SxQBwWpjtqlBy/pub?gid=0&single=true&output=csv';
+  const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_a0nS-7FlqhWNKOb4G0JzVq4kXuE_jqmgXD1UN4qrO9OLNpkuOy6HxAtidIOPrCNjutNgVhnpvHkv/pub?gid=0&single=true&output=csv';
 
   function isHttps(url) {
     try { return new URL(url).protocol === 'https:'; }
